@@ -1,0 +1,31 @@
+name: Construire l'application Mac
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  mac:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Installer les outils
+        run: npm install --no-audit --no-fund
+      - name: Tester le moteur de tirage
+        run: npm test
+      - name: Construire l'application (Intel + Apple Silicon)
+        run: npx electron-builder --mac dir --universal --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - name: Signer localement et créer le fichier d'installation
+        run: |
+          APP="$(ls -d dist/mac-universal/*.app | head -1)"
+          codesign --force --deep --sign - "$APP"
+          codesign --verify --deep "$APP"
+          mkdir -p dmg && cp -R "$APP" dmg/ && ln -s /Applications dmg/Applications
+          hdiutil create -volname "Tirage District 82" -srcfolder dmg -ov -format UDZO "Tirage-District-82.dmg"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Tirage-District-82-Mac
+          path: Tirage-District-82.dmg

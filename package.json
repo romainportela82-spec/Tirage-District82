@@ -1,0 +1,27 @@
+{
+  "name": "tirage-district82",
+  "productName": "Tirage District 82",
+  "version": "1.0.0",
+  "description": "Logiciel de tirage au sort du District de Football de Tarn-et-Garonne",
+  "main": "main.js",
+  "author": "District de Football de Tarn-et-Garonne",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "serveur": "node server.js",
+    "test": "node test/logic.test.js",
+    "mac": "electron-builder --mac dir --universal --publish never"
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "fr.district82.tirage",
+    "productName": "Tirage District 82",
+    "copyright": "District de Football de Tarn-et-Garonne",
+    "files": ["main.js", "server.js", "public/**/*", "package.json"],
+    "directories": { "buildResources": "build", "output": "dist" },
+    "mac": { "category": "public.app-category.sports", "identity": null, "icon": "build/icon.png" }
+  }
+}

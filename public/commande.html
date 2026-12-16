@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Commande – Tirage District 82</title>
+<link rel="stylesheet" href="/fonts.css">
+<style>
+:root{--b:#0B2E6F;--b2:#123d8f;--y:#FFD200;--ink:#0f1c36;--mut:#5b6884;--bd:#d5dbe8;--bg:#eef1f7;--ok:#14894a;--okb:#e3f5ea;--er:#c62828;--erb:#fdeaea;--wa:#a35d00;--wab:#fff4dd}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.4 Barlow,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:8px;padding:10px 16px;font-weight:700;background:#fff;border:1px solid var(--bd);white-space:nowrap}
+button:hover{filter:brightness(.96)}
+button.p{background:var(--y);border-color:#e6bd00;color:var(--ink)}
+button.b{background:var(--b);color:#fff;border-color:var(--b)}
+button.d{background:#fff;color:var(--er);border-color:#f0b6b6}
+button.big{padding:14px 22px;font-size:18px}
+button.sm{padding:5px 10px;font-size:14px;font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+input,select,textarea{border:1px solid var(--bd);border-radius:7px;padding:8px 10px;background:#fff;width:100%}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;vertical-align:middle;accent-color:var(--b)}
+input[type=color]{padding:2px;height:40px;width:64px}
+input:focus,select:focus,textarea:focus{outline:3px solid #ffd20080;border-color:var(--b)}
+label.f{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:12px 0 4px;text-transform:uppercase;letter-spacing:.4px}
+label.c{display:flex;gap:10px;align-items:center;margin:10px 0;font-weight:600;cursor:pointer}
+small.h{display:block;color:var(--mut);font-size:13px;margin-top:3px}
+.ft{font-family:"Barlow Condensed",Barlow,sans-serif;text-transform:uppercase;letter-spacing:.5px}
+
+/* barre supérieure */
+#top{position:sticky;top:0;z-index:20;background:var(--b);color:#fff;display:flex;align-items:center;gap:14px;padding:8px 16px;box-shadow:0 2px 10px #0003}
+#top img{height:48px}
+#top select{width:auto;max-width:330px;background:#ffffff14;color:#fff;border-color:#ffffff40;font-weight:700}
+#top select option{color:var(--ink)}
+.kpi{display:flex;gap:6px}
+.kpi div{background:#ffffff14;border-radius:8px;padding:4px 12px;text-align:center;min-width:86px}
+.kpi b{display:block;font-size:24px;line-height:1.1;font-family:"Barlow Condensed";font-weight:800}
+.kpi div:first-child b{color:var(--y)}
+.kpi span{font-size:11px;letter-spacing:1px;text-transform:uppercase;opacity:.85}
+#live{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+#live i{width:12px;height:12px;border-radius:50%;background:#e74c3c;display:inline-block}
+#live.on i{background:#2ecc71;box-shadow:0 0 0 4px #2ecc7140}
+nav{display:flex;gap:4px;padding:0 16px;background:var(--b2)}
+nav button{background:transparent;border:0;border-radius:0;color:#ffffffc0;padding:12px 18px;border-bottom:4px solid transparent}
+nav button.on{color:#fff;border-bottom-color:var(--y)}
+main{padding:16px;max-width:1700px;margin:0 auto}
+.card{background:#fff;border-radius:12px;padding:16px 18px;box-shadow:0 1px 3px #0f1c3614;margin-bottom:14px}
+.card h2{margin:0 0 6px;font-size:22px}
+.card h3{margin:0 0 8px;font-size:17px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.row-f{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* tirage */
+#tir{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;align-items:start}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.scenes{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--bd)}
+.scenes button.on{background:var(--b);color:#fff;border-color:var(--b)}
+.ban{border-radius:10px;padding:10px 14px;margin-bottom:12px;font-weight:600}
+.ban.ok{background:var(--okb);color:var(--ok)}
+.ban.er{background:var(--erb);color:var(--er)}
+.ban.wa{background:var(--wab);color:var(--wa)}
+.sec{margin:18px 0 8px;display:flex;align-items:center;gap:10px}
+.sec h3{margin:0;font-size:20px}
+.sec .tag{font-size:13px;background:#e6ebf5;border-radius:20px;padding:2px 10px;font-weight:700}
+.sec .tag.done{background:var(--okb);color:var(--ok)}
+.mrow{display:grid;grid-template-columns:120px minmax(0,1fr) 46px minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:8px;border:2px solid transparent;box-shadow:0 1px 3px #0f1c3612}
+.mrow.full{border-color:#bfe5cd}
+.mrow.bad{border-color:#f3b4b4}
+.mrow.ex{grid-template-columns:120px minmax(0,1fr) auto}
+.mrow .lab{font-weight:800;font-size:17px}
+.mrow .lab small{display:block;font-weight:600;color:var(--mut);font-size:12px}
+.vs{text-align:center;font-weight:800;color:var(--mut)}
+.cb{display:flex;align-items:center;gap:10px;min-width:0}
+.cb input.num{width:92px;flex:0 0 92px;font-size:30px;font-weight:800;text-align:center;padding:6px 4px;font-family:"Barlow Condensed";letter-spacing:1px}
+.cb input.num.ok{border-color:var(--ok);background:var(--okb)}
+.cb input.num.er{border-color:var(--er);background:var(--erb)}
+.cb .nm{min-width:0;font-weight:700;font-size:18px;line-height:1.15;overflow:hidden;text-overflow:ellipsis}
+.cb .nm small{display:block;font-weight:600;color:var(--mut);font-size:13px}
+.cb .nm.ph{color:#9aa5bd;font-weight:600}
+.msgs{grid-column:1/-1;display:flex;flex-direction:column;gap:4px}
+.msg{font-size:14px;font-weight:600;padding:5px 10px;border-radius:7px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.msg.er{background:var(--erb);color:var(--er)}
+.msg.wa{background:var(--wab);color:var(--wa)}
+.msg.in{background:#e8eefb;color:var(--b)}
+.prow{background:#fff;border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:0 1px 3px #0f1c3612;border:2px solid transparent}
+.prow.full{border-color:#bfe5cd}
+.prow h4{margin:0 0 8px;font-size:18px;display:flex;justify-content:space-between}
+.pcells{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.aside .card{padding:14px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;max-height:330px;overflow:auto}
+.chip{border:1px solid var(--bd);background:#f6f8fc;border-radius:7px;padding:3px 8px;font-size:14px;font-weight:600;cursor:pointer}
+.chip b{font-family:"Barlow Condensed";font-size:16px;margin-right:5px;color:var(--b)}
+.chip:hover{background:#fff7cc;border-color:var(--y)}
+.lastc{display:flex;gap:12px;align-items:center}
+.lastc b.n{font-family:"Barlow Condensed";font-size:44px;background:var(--y);border-radius:8px;padding:0 12px;line-height:1.2}
+.prev{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden}
+.prev iframe{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;transform-origin:0 0}
+.empty{padding:40px;text-align:center;color:var(--mut);font-size:18px}
+
+/* tableaux */
+table.cl{width:100%;border-collapse:collapse}
+table.cl th{text-align:left;font-size:12px;text-transform:uppercase;color:var(--mut);padding:6px 4px;border-bottom:2px solid var(--bd);position:sticky;top:0;background:#fff}
+table.cl td{padding:3px 4px;border-bottom:1px solid #eef1f6}
+table.cl td input{padding:6px 8px}
+table.cl .n{width:74px;font-weight:800;text-align:center}
+.geo{font-size:18px}
+.spons{display:flex;flex-wrap:wrap;gap:10px}
+.spons div{border:1px solid var(--bd);border-radius:8px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:6px;width:150px}
+.spons img{max-width:130px;max-height:60px;object-fit:contain}
+.thumb{max-height:60px;max-width:180px;object-fit:contain;background:#eef1f7;border-radius:6px;padding:4px;vertical-align:middle}
+.comps .it{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px;border:1px solid var(--bd);border-radius:10px;margin-bottom:8px}
+.comps .it.cur{border-color:var(--y);background:#fffbe6}
+code{background:#eef1f7;padding:3px 8px;border-radius:6px;font-size:15px;user-select:all}
+ol li{margin:6px 0}
+
+/* fenêtre modale & toast */
+#modal{position:fixed;inset:0;background:#0f1c3666;display:none;align-items:center;justify-content:center;z-index:100}
+#modal.on{display:flex}
+#modal .box{background:#fff;border-radius:14px;padding:22px;max-width:560px;width:92%;box-shadow:0 20px 60px #0005}
+#modal .box p{font-size:17px;margin:0 0 18px;white-space:pre-line}
+#modal .box .row-f{justify-content:flex-end}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;font-weight:600;opacity:0;transition:opacity .25s;pointer-events:none;z-index:101}
+#toast.on{opacity:1}
+@media (max-width:1100px){#tir{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div id="top">
+  <img src="/logo-district.png" alt="District 82">
+  <select id="compSel" title="Compétition en cours"></select>
+  <div class="kpi" id="kpi"></div>
+  <div id="live"><i></i><span>OBS non connecté</span></div>
+</div>
+<nav id="tabs">
+  <button data-t="tirage">Tirage</button><button data-t="clubs">Clubs</button><button data-t="regles">Format et règles</button>
+  <button data-t="habillage">Habillage</button><button data-t="comps">Compétitions</button><button data-t="obs">OBS et aide</button>
+</nav>
+<main>
+  <div id="tir" class="tab" data-tab="tirage">
+    <div id="tirMain"></div>
+    <div class="aside">
+      <div id="tirAside"></div>
+      <div class="card"><h3>Aperçu de la diffusion <button class="sm" style="float:right" onclick="window.open('/diffusion?role=preview')">Agrandir</button></h3><div class="prev" id="prevBox"><iframe id="prevFrame" title="Aperçu"></iframe></div></div>
+    </div>
+  </div>
+  <div class="tab" data-tab="clubs" id="tabClubs"></div>
+  <div class="tab" data-tab="regles" id="tabRegles"></div>
+  <div class="tab" data-tab="habillage" id="tabHab"></div>
+  <div class="tab" data-tab="comps" id="tabComps"></div>
+  <div class="tab" data-tab="obs" id="tabObs"></div>
+</main>
+<div id="modal"><div class="box"><p id="mText"></p><div class="row-f" id="mBtns"></div></div></div>
+<div id="toast"></div>
+<datalist id="communes"></datalist>
+<script src="/vendor/map82.js"></script>
+<script src="/vendor/xlsx.full.min.js"></script>
+<script src="/logic.js"></script>
+<script src="/commande.js"></script>
+</body>
+</html>
